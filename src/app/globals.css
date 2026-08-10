@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf9f5;
+  --foreground: #23291f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+
+  /* Sage-green premium palette */
+  --color-sage-50: #f5f7f2;
+  --color-sage-100: #e8ede1;
+  --color-sage-200: #d2ddc4;
+  --color-sage-300: #b3c69d;
+  --color-sage-400: #94ad7c;
+  --color-sage-500: #79935f;
+  --color-sage-600: #61764a;
+  --color-sage-700: #4d5e3c;
+  --color-sage-800: #404c33;
+  --color-sage-900: #37402c;
+  --color-sage-950: #1c2216;
+
+  --color-mist-50: #fefdfb;
+  --color-mist-100: #faf9f5;
+  --color-mist-200: #f2f0e8;
+
+  /* Oversized display type scale */
+  --text-display-sm: 2.75rem;
+  --text-display-sm--line-height: 1.05;
+  --text-display-sm--letter-spacing: -0.02em;
+  --text-display-md: 4rem;
+  --text-display-md--line-height: 1.02;
+  --text-display-md--letter-spacing: -0.025em;
+  --text-display-lg: 5.5rem;
+  --text-display-lg--line-height: 0.98;
+  --text-display-lg--letter-spacing: -0.03em;
+  --text-display-xl: 8rem;
+  --text-display-xl--line-height: 0.94;
+  --text-display-xl--letter-spacing: -0.035em;
+
+  --animate-float-slow: float-slow 8s ease-in-out infinite;
+}
+
+/* Deliberately a single, fully-designed light theme (sage-green and white,
+   per the brief) rather than a half-built dark variant — the glass/sage
+   utilities below have no dark-mode counterparts, so auto-switching on
+   `prefers-color-scheme` would mix a dark page background with light-only
+   component colors instead of a coherent dark design. */
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility glass {
+  background: color-mix(in srgb, var(--color-mist-50) 55%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid color-mix(in srgb, white 40%, transparent);
+  box-shadow: 0 8px 32px color-mix(in srgb, var(--color-sage-900) 8%, transparent);
+}
+
+@utility glass-dark {
+  background: color-mix(in srgb, var(--color-sage-950) 45%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid color-mix(in srgb, white 12%, transparent);
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+}
