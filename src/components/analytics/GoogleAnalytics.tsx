@@ -1,13 +1,25 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Script from "next/script";
+import { getConsent, onConsentChange } from "@/lib/consent";
 
 /**
- * Loads GA4 only when a measurement ID is configured. Analytics is
- * optional, so a missing env var here is a silent no-op by design — unlike
- * the Supabase client, there is no user-facing action that depends on it.
+ * Loads GA4 only when both a measurement ID is configured AND the visitor
+ * has granted analytics consent via the cookie banner — GA sets tracking
+ * cookies, so it must not load before consent, not just avoid showing
+ * anything without one.
  */
 export function GoogleAnalytics() {
   const id = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-  if (!id) return null;
+  const [granted, setGranted] = useState(false);
+
+  useEffect(() => {
+    setGranted(getConsent() === "granted");
+    return onConsentChange((value) => setGranted(value === "granted"));
+  }, []);
+
+  if (!id || !granted) return null;
 
   return (
     <>

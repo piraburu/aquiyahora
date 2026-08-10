@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function Footer() {
   return (
     <footer className="border-t border-sage-200/60 bg-mist-100">
@@ -6,9 +8,14 @@ export function Footer() {
           <p className="font-display text-lg text-sage-900">Aquí y Ahora</p>
           <p>Mindfulness y meditación · Jerez de la Frontera y online</p>
         </div>
-        <p className="mt-8 text-xs text-sage-500">
-          © {new Date().getFullYear()} Aquí y Ahora — Cristina Villena Moraga. Todos los derechos reservados.
-        </p>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+          <p className="text-xs text-sage-500">
+            © {new Date().getFullYear()} Aquí y Ahora — Cristina Villena Moraga. Todos los derechos reservados.
+          </p>
+          <Link href="/politica-privacidad" className="text-xs text-sage-500 underline underline-offset-4 hover:text-sage-800">
+            Política de privacidad
+          </Link>
+        </div>
       </div>
     </footer>
   );
