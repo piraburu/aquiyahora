@@ -5,6 +5,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { useAuth } from "@/lib/auth/AuthProvider";
+import { LogoIcon } from "@/components/ui/LogoIcon";
 
 const LINKS = [
   { href: "/", label: "Inicio" },
@@ -26,7 +27,8 @@ export function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-sage-200/60 bg-mist-50/70 backdrop-blur-lg">
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-6 py-4">
-        <Link href="/" className="font-display text-xl text-sage-900">
+        <Link href="/" className="flex items-center gap-2 font-display text-xl text-sage-900">
+          <LogoIcon className="h-8 w-8 bg-sage-900" />
           Aquí y Ahora
         </Link>
 
