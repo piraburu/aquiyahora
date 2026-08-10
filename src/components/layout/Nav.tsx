@@ -45,7 +45,7 @@ export function Nav() {
               {pathname === link.href && (
                 <motion.span
                   layoutId="nav-underline"
-                  className="absolute -bottom-1 left-0 h-px w-full bg-sage-700"
+                  className="absolute -bottom-1 left-0 h-px w-full bg-accent-500"
                 />
               )}
             </Link>
@@ -75,7 +75,7 @@ export function Nav() {
           ) : (
             <button
               onClick={() => signInWithGoogle()}
-              className="rounded-full bg-sage-700 px-5 py-2 text-sm font-medium text-mist-50 transition-colors hover:bg-sage-800"
+              className="rounded-full bg-accent-600 px-5 py-2 text-sm font-medium text-mist-50 transition-colors hover:bg-accent-700"
             >
               Iniciar sesión
             </button>
@@ -127,7 +127,7 @@ export function Nav() {
                   ) : (
                     <button
                       onClick={() => signInWithGoogle()}
-                      className="w-full rounded-full bg-sage-700 px-4 py-3 text-sm font-medium text-mist-50"
+                      className="w-full rounded-full bg-accent-600 px-4 py-3 text-sm font-medium text-mist-50"
                     >
                       Iniciar sesión
                     </button>

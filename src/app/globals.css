@@ -28,6 +28,21 @@
   --color-mist-100: #faf9f5;
   --color-mist-200: #f2f0e8;
 
+  /* Amber/clay accent — this branch's signature highlight color, used for
+     word-highlights in headlines and primary CTAs (deliberately distinct
+     from the sage-green used for body/ink so the two never conflict). */
+  --color-accent-300: #e8a97c;
+  --color-accent-500: #c96f3e;
+  --color-accent-600: #a85527;
+  --color-accent-700: #8a431d;
+
+  /* A charcoal "pause" section pair — used for 1-2 deliberate dark beats
+     among mostly-light sections, per the alternating-rhythm reference. */
+  --color-charcoal-900: #1c1a17;
+  --color-charcoal-800: #2a2723;
+
+  --font-serif: var(--font-serif);
+
   /* Oversized display type scale */
   --text-display-sm: 2.75rem;
   --text-display-sm--line-height: 1.05;

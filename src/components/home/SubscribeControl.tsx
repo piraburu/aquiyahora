@@ -42,7 +42,7 @@ export function SubscribeControl() {
       <button
         onClick={handleSubscribe}
         disabled={status === "loading" || state === "loading"}
-        className="rounded-full bg-sage-700 px-6 py-3 text-sm font-medium text-mist-50 transition-transform hover:scale-[1.03] hover:bg-sage-800 disabled:opacity-60"
+        className="rounded-full bg-accent-600 px-6 py-3 text-sm font-medium text-mist-50 transition-transform hover:scale-[1.03] hover:bg-accent-700 disabled:opacity-60"
       >
         {state === "loading" ? "Suscribiendo…" : "Suscribirme a novedades"}
       </button>

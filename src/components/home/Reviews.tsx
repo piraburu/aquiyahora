@@ -50,12 +50,12 @@ export function Reviews() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-28">
       <Reveal>
-        <p className="text-sm tracking-[0.3em] text-sage-600 uppercase">Reseñas</p>
+        <p className="text-sm font-semibold tracking-[0.3em] text-accent-600 uppercase">Reseñas</p>
         <div className="mt-4 flex flex-wrap items-baseline gap-4">
-          <h2 className="text-display-sm font-display text-sage-900">Lo que cuentan</h2>
+          <h2 className="text-display-sm font-display font-bold tracking-tight text-sage-900">Lo que cuentan</h2>
           {data.rating && (
             <p className="text-sage-600">
-              <span aria-hidden className="text-sage-500">
+              <span aria-hidden className="text-accent-500">
                 {starString(data.rating)}
               </span>{" "}
               {data.rating.toFixed(1)} · {data.totalReviews} reseñas en Google
