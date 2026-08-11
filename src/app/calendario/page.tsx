@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { formatTime, groupByDay } from "@/lib/date";
 import type { EventRow } from "@/lib/supabase/types";
 import { EventForm } from "@/components/calendar/EventForm";
+import { CalendarWidget } from "@/components/calendar/CalendarWidget";
 import { Reveal } from "@/components/ui/Reveal";
 import { DemoModeNotice } from "@/components/ui/DemoModeNotice";
 import { deleteEvent, getEvents, isDemoMode } from "@/lib/demo/store";
@@ -71,6 +72,12 @@ export default function CalendarioPage() {
         </h1>
         {demo && <DemoModeNotice />}
       </Reveal>
+
+      {events && events.length > 0 && (
+        <Reveal delay={0.05} className="mt-10">
+          <CalendarWidget events={events} />
+        </Reveal>
+      )}
 
       {status === "ready" && (isAdmin || demo) && (
         <div className="mt-10">
