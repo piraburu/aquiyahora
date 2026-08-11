@@ -8,14 +8,21 @@ import { formatDateTime } from "@/lib/date";
 import type { PublicationRow } from "@/lib/supabase/types";
 import { PublicationForm } from "@/components/publications/PublicationForm";
 import { Reveal } from "@/components/ui/Reveal";
+import { DemoModeNotice } from "@/components/ui/DemoModeNotice";
+import { getPublications, isDemoMode } from "@/lib/demo/store";
 
 export default function PublicacionesPage() {
   const { status, isAdmin } = useAuth();
   const [publications, setPublications] = useState<PublicationRow[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
+  const demo = isDemoMode();
 
   const load = useCallback(async () => {
+    if (isDemoMode()) {
+      setPublications(getPublications());
+      return;
+    }
     try {
       const supabase = createClient();
       const { data, error: fetchError } = await supabase
@@ -44,9 +51,10 @@ export default function PublicacionesPage() {
         <h1 className="mt-4 text-display-sm font-display text-sage-900 md:text-display-md">
           Reflexiones y prácticas
         </h1>
+        {demo && <DemoModeNotice />}
       </Reveal>
 
-      {status === "ready" && isAdmin && (
+      {status === "ready" && (isAdmin || demo) && (
         <div className="mt-10">
           {showForm ? (
             <PublicationForm

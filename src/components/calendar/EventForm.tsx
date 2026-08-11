@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { createClient } from "@/lib/supabase/client";
 import type { EventRow } from "@/lib/supabase/types";
+import { createEvent, isDemoMode, updateEvent } from "@/lib/demo/store";
 
 function toLocalInputValue(iso: string): string {
   const d = new Date(iso);
@@ -30,16 +31,33 @@ export function EventForm({
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!session) return;
+    if (!session && !isDemoMode()) return;
     setPending(true);
     setError(null);
-    const supabase = createClient();
     const payload = {
       title,
       description: description || null,
       start_time: new Date(start).toISOString(),
       end_time: new Date(end).toISOString(),
     };
+
+    if (isDemoMode()) {
+      try {
+        const row = event ? updateEvent(event.id, payload) : createEvent(payload);
+        onSaved(row);
+        if (!event) {
+          setTitle("");
+          setDescription("");
+          setStart("");
+          setEnd("");
+        }
+      } finally {
+        setPending(false);
+      }
+      return;
+    }
+
+    const supabase = createClient();
 
     try {
       if (event) {
@@ -54,7 +72,7 @@ export function EventForm({
       } else {
         const { data, error: insertError } = await supabase
           .from("events")
-          .insert({ ...payload, created_by: session.user.id })
+          .insert({ ...payload, created_by: session!.user.id })
           .select()
           .single();
         if (insertError) throw insertError;

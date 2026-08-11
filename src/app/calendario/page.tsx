@@ -7,6 +7,8 @@ import { formatTime, groupByDay } from "@/lib/date";
 import type { EventRow } from "@/lib/supabase/types";
 import { EventForm } from "@/components/calendar/EventForm";
 import { Reveal } from "@/components/ui/Reveal";
+import { DemoModeNotice } from "@/components/ui/DemoModeNotice";
+import { deleteEvent, getEvents, isDemoMode } from "@/lib/demo/store";
 
 export default function CalendarioPage() {
   const { status, isAdmin } = useAuth();
@@ -14,8 +16,13 @@ export default function CalendarioPage() {
   const [error, setError] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [editingEvent, setEditingEvent] = useState<EventRow | null>(null);
+  const demo = isDemoMode();
 
   const load = useCallback(async () => {
+    if (isDemoMode()) {
+      setEvents(getEvents());
+      return;
+    }
     try {
       const supabase = createClient();
       const { data, error: fetchError } = await supabase
@@ -39,6 +46,11 @@ export default function CalendarioPage() {
 
   async function handleDelete(id: string) {
     if (!confirm("¿Eliminar este evento?")) return;
+    if (isDemoMode()) {
+      deleteEvent(id);
+      setEvents((prev) => prev?.filter((e) => e.id !== id) ?? null);
+      return;
+    }
     const supabase = createClient();
     const { error: deleteError } = await supabase.from("events").delete().eq("id", id);
     if (deleteError) {
@@ -57,9 +69,10 @@ export default function CalendarioPage() {
         <h1 className="mt-4 text-display-sm font-display text-sage-900 md:text-display-md">
           Próximos encuentros
         </h1>
+        {demo && <DemoModeNotice />}
       </Reveal>
 
-      {status === "ready" && isAdmin && (
+      {status === "ready" && (isAdmin || demo) && (
         <div className="mt-10">
           {showForm ? (
             <EventForm
@@ -118,7 +131,7 @@ export default function CalendarioPage() {
                           <p className="mt-2 text-sage-700">{event.description}</p>
                         )}
                       </div>
-                      {status === "ready" && isAdmin && (
+                      {status === "ready" && (isAdmin || demo) && (
                         <div className="flex shrink-0 gap-2">
                           <button
                             onClick={() => setEditingEvent(event)}

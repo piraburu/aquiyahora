@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { createClient } from "@/lib/supabase/client";
+import { getLikeCount, isDemoMode, isLiked, toggleLike as toggleDemoLike } from "@/lib/demo/store";
 
 export function LikeButton({ publicationId }: { publicationId: string }) {
   const { session, signInWithGoogle } = useAuth();
@@ -14,6 +15,12 @@ export function LikeButton({ publicationId }: { publicationId: string }) {
 
   useEffect(() => {
     let cancelled = false;
+
+    if (isDemoMode()) {
+      setCount(getLikeCount(publicationId));
+      setLiked(isLiked(publicationId));
+      return;
+    }
 
     async function load() {
       try {
@@ -53,6 +60,12 @@ export function LikeButton({ publicationId }: { publicationId: string }) {
   }, [publicationId, session]);
 
   async function toggleLike() {
+    if (isDemoMode()) {
+      const result = toggleDemoLike(publicationId);
+      setLiked(result.liked);
+      setCount(result.count);
+      return;
+    }
     if (!session) {
       await signInWithGoogle();
       return;

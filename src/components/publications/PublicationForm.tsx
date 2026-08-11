@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { createClient } from "@/lib/supabase/client";
 import type { PublicationRow } from "@/lib/supabase/types";
+import { createPublication, isDemoMode, updatePublication } from "@/lib/demo/store";
 
 export function PublicationForm({
   publication,
@@ -23,9 +24,27 @@ export function PublicationForm({
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!session) return;
+    if (!session && !isDemoMode()) return;
     setPending(true);
     setError(null);
+
+    if (isDemoMode()) {
+      try {
+        const row = publication
+          ? updatePublication(publication.id, { title, body, video_url: videoUrl || null })
+          : createPublication({ title, body, video_url: videoUrl || null });
+        onSaved(row);
+        if (!publication) {
+          setTitle("");
+          setBody("");
+          setVideoUrl("");
+        }
+      } finally {
+        setPending(false);
+      }
+      return;
+    }
+
     const supabase = createClient();
 
     try {
@@ -41,7 +60,7 @@ export function PublicationForm({
       } else {
         const { data, error: insertError } = await supabase
           .from("publications")
-          .insert({ title, body, video_url: videoUrl || null, author_id: session.user.id })
+          .insert({ title, body, video_url: videoUrl || null, author_id: session!.user.id })
           .select()
           .single();
         if (insertError) throw insertError;

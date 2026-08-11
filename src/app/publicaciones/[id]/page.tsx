@@ -11,6 +11,8 @@ import { LikeButton } from "@/components/publications/LikeButton";
 import { PublicationForm } from "@/components/publications/PublicationForm";
 import { ShareButtons } from "@/components/ui/ShareButtons";
 import { Reveal } from "@/components/ui/Reveal";
+import { DemoModeNotice } from "@/components/ui/DemoModeNotice";
+import { deletePublication, getPublication, isDemoMode } from "@/lib/demo/store";
 
 export default function PublicacionDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -23,6 +25,11 @@ export default function PublicacionDetailPage() {
 
   useEffect(() => {
     let cancelled = false;
+
+    if (isDemoMode()) {
+      setPublication(getPublication(id));
+      return;
+    }
 
     try {
       const supabase = createClient();
@@ -51,6 +58,11 @@ export default function PublicacionDetailPage() {
   async function handleDelete() {
     if (!publication || !confirm("¿Eliminar esta publicación?")) return;
     setDeleting(true);
+    if (isDemoMode()) {
+      deletePublication(publication.id);
+      router.push("/publicaciones");
+      return;
+    }
     const supabase = createClient();
     const { error: deleteError } = await supabase
       .from("publications")
@@ -98,6 +110,7 @@ export default function PublicacionDetailPage() {
         <h1 className="mt-4 text-display-sm font-display text-sage-900 md:text-display-md">
           {publication.title}
         </h1>
+        {isDemoMode() && <DemoModeNotice />}
       </Reveal>
 
       {publication.video_url && (
@@ -118,7 +131,7 @@ export default function PublicacionDetailPage() {
           title={publication.title}
           url={typeof window !== "undefined" ? window.location.href : ""}
         />
-        {status === "ready" && isAdmin && (
+        {status === "ready" && (isAdmin || isDemoMode()) && (
           <div className="flex gap-3">
             <button
               onClick={() => setEditing(true)}
