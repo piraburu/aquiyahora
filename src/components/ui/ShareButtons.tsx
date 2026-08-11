@@ -30,7 +30,7 @@ export function ShareButtons({ title, url }: { title: string; url: string }) {
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="text-xs tracking-widest text-sage-500 uppercase">Compartir</span>
+      <span className="text-xs tracking-widest text-sage-600 uppercase">Compartir</span>
       {canNativeShare ? (
         <button
           onClick={handleNativeShare}

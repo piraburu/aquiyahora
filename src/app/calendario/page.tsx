@@ -108,9 +108,9 @@ export default function CalendarioPage() {
 
       <div className="mt-14 space-y-12">
         {events === null && !error ? (
-          <p className="text-sage-500">Cargando calendario…</p>
+          <p className="text-sage-600">Cargando calendario…</p>
         ) : days.length === 0 ? (
-          <p className="text-sage-500">No hay eventos programados por ahora.</p>
+          <p className="text-sage-600">No hay eventos programados por ahora.</p>
         ) : (
           days.map((day, i) => (
             <Reveal key={day.key} delay={i * 0.05}>
@@ -130,7 +130,7 @@ export default function CalendarioPage() {
                   ) : (
                     <div key={event.id} className="glass flex items-start justify-between gap-4 rounded-2xl p-6">
                       <div>
-                        <p className="text-xs tracking-widest text-sage-500 uppercase">
+                        <p className="text-xs tracking-widest text-sage-600 uppercase">
                           {formatTime(event.start_time)} – {formatTime(event.end_time)}
                         </p>
                         <h3 className="mt-1 font-display text-lg text-sage-900">{event.title}</h3>

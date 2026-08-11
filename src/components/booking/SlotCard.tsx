@@ -54,7 +54,7 @@ export function SlotCard({
     <div className="glass rounded-2xl p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="text-xs tracking-widest text-sage-500 uppercase">
+          <p className="text-xs tracking-widest text-sage-600 uppercase">
             {formatTime(slot.start_time)} – {formatTime(slot.end_time)}
           </p>
           {isAdmin && !isOpen && (
@@ -83,7 +83,7 @@ export function SlotCard({
         )}
 
         {isAdmin && isOpen && (
-          <span className="text-xs text-sage-500">Disponible</span>
+          <span className="text-xs text-sage-600">Disponible</span>
         )}
       </div>
 

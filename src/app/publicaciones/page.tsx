@@ -79,9 +79,9 @@ export default function PublicacionesPage() {
 
       <div className="mt-14 grid gap-6 sm:grid-cols-2">
         {publications === null && !error ? (
-          <p className="text-sage-500">Cargando publicaciones…</p>
+          <p className="text-sage-600">Cargando publicaciones…</p>
         ) : publications?.length === 0 ? (
-          <p className="text-sage-500">Todavía no hay publicaciones.</p>
+          <p className="text-sage-600">Todavía no hay publicaciones.</p>
         ) : (
           publications?.map((pub, i) => (
             <Reveal key={pub.id} delay={i * 0.05}>
@@ -89,7 +89,7 @@ export default function PublicacionesPage() {
                 href={`/publicaciones/${pub.id}`}
                 className="glass block h-full rounded-3xl p-8 transition-transform hover:scale-[1.01]"
               >
-                <p className="text-xs tracking-widest text-sage-500 uppercase">
+                <p className="text-xs tracking-widest text-sage-600 uppercase">
                   {formatDateTime(pub.created_at)}
                 </p>
                 <h2 className="mt-3 font-display text-2xl text-sage-900">{pub.title}</h2>

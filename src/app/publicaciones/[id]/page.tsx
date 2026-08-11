@@ -80,10 +80,10 @@ export default function PublicacionDetailPage() {
     return <p className="mx-auto max-w-3xl px-6 py-24 text-red-600">{error}</p>;
   }
   if (publication === undefined) {
-    return <p className="mx-auto max-w-3xl px-6 py-24 text-sage-500">Cargando…</p>;
+    return <p className="mx-auto max-w-3xl px-6 py-24 text-sage-600">Cargando…</p>;
   }
   if (publication === null) {
-    return <p className="mx-auto max-w-3xl px-6 py-24 text-sage-500">Publicación no encontrada.</p>;
+    return <p className="mx-auto max-w-3xl px-6 py-24 text-sage-600">Publicación no encontrada.</p>;
   }
 
   if (editing) {
@@ -104,7 +104,7 @@ export default function PublicacionDetailPage() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-24">
       <Reveal>
-        <p className="text-xs tracking-widest text-sage-500 uppercase">
+        <p className="text-xs tracking-widest text-sage-600 uppercase">
           {formatDateTime(publication.created_at)}
         </p>
         <h1 className="mt-4 text-display-sm font-display text-sage-900 md:text-display-md">

@@ -17,7 +17,7 @@ export default function ContactoPage() {
       <Reveal delay={0.1}>
         <div className="glass mt-12 inline-flex flex-col gap-6 rounded-3xl px-10 py-10 text-left">
           <div>
-            <p className="text-xs tracking-widest text-sage-500 uppercase">Email</p>
+            <p className="text-xs tracking-widest text-sage-600 uppercase">Email</p>
             <a
               href="mailto:hola@aquiyahora.es"
               className="mt-1 block font-display text-2xl text-sage-900 hover:text-sage-700"
@@ -26,7 +26,7 @@ export default function ContactoPage() {
             </a>
           </div>
           <div>
-            <p className="text-xs tracking-widest text-sage-500 uppercase">Ubicación</p>
+            <p className="text-xs tracking-widest text-sage-600 uppercase">Ubicación</p>
             <p className="mt-1 text-sage-800">Jerez de la Frontera, España · sesiones presenciales y online</p>
           </div>
           <a

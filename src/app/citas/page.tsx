@@ -128,9 +128,9 @@ export default function CitasPage() {
 
       <div className="mt-14 space-y-12">
         {slots === null && !error ? (
-          <p className="text-sage-500">Cargando franjas…</p>
+          <p className="text-sage-600">Cargando franjas…</p>
         ) : days.length === 0 ? (
-          <p className="text-sage-500">No hay franjas disponibles por ahora.</p>
+          <p className="text-sage-600">No hay franjas disponibles por ahora.</p>
         ) : (
           days.map((day, i) => (
             <Reveal key={day.key} delay={i * 0.05}>

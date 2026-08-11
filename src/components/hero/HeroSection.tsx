@@ -13,10 +13,9 @@ const HeroCanvas = dynamic(() => import("./HeroCanvas").then((m) => m.HeroCanvas
  * The chaos-to-clarity thread visual, ported over from claridad-aesthetic
  * and re-paletted to this branch's terracotta/sage tokens — replaces the
  * old plain-text hero (and its Marquee ticker) with the same scroll-driven
- * knot-unraveling scene. Copy and CTAs are unchanged from before, just
- * repositioned into the split layout the thread bundle is designed for
- * (it's biased toward the right two-thirds of the frame to clear room for
- * left-anchored text).
+ * knot-unraveling scene. Unlike claridad's asymmetric split, the copy stays
+ * centered here (matching this branch's original hero composition) with the
+ * thread bundle centered behind it rather than biased off to one side.
  */
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -28,14 +27,14 @@ export function HeroSection() {
           <HeroCanvas sectionRef={sectionRef} />
         </div>
 
-        <div className="relative z-10 flex h-full items-center px-6 md:px-16 lg:px-24">
+        <div className="relative z-10 flex h-full items-center justify-center px-6">
           {/* Mount-triggered entrance only — never re-runs from scroll or
               data updates, keeping it decoupled from the 3D scroll timeline. */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-none mx-auto flex max-w-xl flex-col items-center text-center md:mx-0 md:max-w-md md:items-start md:text-left"
+            className="pointer-events-none mx-auto flex max-w-2xl flex-col items-center text-center"
           >
             <p className="mb-6 text-sm font-semibold tracking-[0.35em] text-accent-600 uppercase">
               Mindfulness &amp; meditación

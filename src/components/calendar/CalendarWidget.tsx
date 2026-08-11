@@ -85,7 +85,7 @@ export function CalendarWidget({ events }: { events: EventRow[] }) {
         </button>
       </div>
 
-      <div className="mt-6 grid grid-cols-7 gap-1 text-center text-xs tracking-widest text-sage-500 uppercase">
+      <div className="mt-6 grid grid-cols-7 gap-1 text-center text-xs tracking-widest text-sage-600 uppercase">
         {WEEKDAYS.map((w) => (
           <div key={w}>{w}</div>
         ))}
@@ -110,7 +110,7 @@ export function CalendarWidget({ events }: { events: EventRow[] }) {
                     ? "border border-accent-500 text-sage-900"
                     : hasEvents
                       ? "text-sage-900 hover:bg-white/10"
-                      : "cursor-default text-sage-400"
+                      : "cursor-default text-sage-600"
               }`}
             >
               {d.getDate()}
@@ -124,12 +124,12 @@ export function CalendarWidget({ events }: { events: EventRow[] }) {
 
       {selected && selectedEvents.length > 0 && (
         <div className="mt-6 space-y-4 border-t border-sage-200/20 pt-5">
-          <p className="text-xs tracking-widest text-sage-500 uppercase">
+          <p className="text-xs tracking-widest text-sage-600 uppercase">
             {selected.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" })}
           </p>
           {selectedEvents.map((e) => (
             <div key={e.id}>
-              <p className="text-xs text-sage-500">
+              <p className="text-xs text-sage-600">
                 {formatTime(e.start_time)} – {formatTime(e.end_time)}
               </p>
               <p className="font-display text-base text-sage-900">{e.title}</p>

@@ -68,13 +68,13 @@ export function Reviews() {
         {data.reviews.map((review, i) => (
           <Reveal key={`${review.authorName}-${i}`} delay={i * 0.08}>
             <div className="glass flex h-full flex-col gap-4 rounded-3xl p-8">
-              <span aria-hidden className="text-sage-500">
+              <span aria-hidden className="text-sage-600">
                 {starString(review.rating)}
               </span>
               <p className="flex-1 text-sage-700">“{review.text}”</p>
               <div>
                 <p className="font-medium text-sage-900">{review.authorName}</p>
-                <p className="text-xs text-sage-500">{review.relativeTime}</p>
+                <p className="text-xs text-sage-600">{review.relativeTime}</p>
               </div>
             </div>
           </Reveal>

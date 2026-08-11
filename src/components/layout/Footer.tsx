@@ -13,10 +13,10 @@ export function Footer() {
           <p>Mindfulness y meditación · Jerez de la Frontera y online</p>
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-xs text-sage-500">
+          <p className="text-xs text-sage-600">
             © {new Date().getFullYear()} Aquí y Ahora — Cristina Villena Moraga. Todos los derechos reservados.
           </p>
-          <Link href="/politica-privacidad" className="text-xs text-sage-500 underline underline-offset-4 hover:text-sage-800">
+          <Link href="/politica-privacidad" className="text-xs text-sage-600 underline underline-offset-4 hover:text-sage-800">
             Política de privacidad
           </Link>
         </div>
