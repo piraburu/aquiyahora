@@ -5,6 +5,7 @@ import { WellnessServices } from "@/components/home/WellnessServices";
 import { BookingTeaser } from "@/components/home/BookingTeaser";
 import { SubscribeControl } from "@/components/home/SubscribeControl";
 import { Reviews } from "@/components/home/Reviews";
+import { BreathingGuide } from "@/components/home/BreathingGuide";
 import { Reveal } from "@/components/ui/Reveal";
 import { Highlight } from "@/components/ui/Highlight";
 
@@ -30,6 +31,7 @@ export default function Home() {
 
       <GuidedSessions />
       <Instructors />
+      <BreathingGuide />
       <Reviews />
       <WellnessServices />
       <BookingTeaser />
