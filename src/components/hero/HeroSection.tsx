@@ -13,9 +13,12 @@ const HeroCanvas = dynamic(() => import("./HeroCanvas").then((m) => m.HeroCanvas
  * The chaos-to-clarity thread visual, ported over from claridad-aesthetic
  * and re-paletted to this branch's terracotta/sage tokens — replaces the
  * old plain-text hero (and its Marquee ticker) with the same scroll-driven
- * knot-unraveling scene. Unlike claridad's asymmetric split, the copy stays
- * centered here (matching this branch's original hero composition) with the
- * thread bundle centered behind it rather than biased off to one side.
+ * knot-unraveling scene. Copy lives in its own centered column on the left
+ * half of the frame (generous margins on both sides, not flush to the
+ * edge), and the thread bundle is biased further into the right half
+ * (see HeroCanvas) so the two don't crowd or overlap — each reads as
+ * centered within its own side rather than either being centered on the
+ * whole viewport.
  */
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -27,14 +30,17 @@ export function HeroSection() {
           <HeroCanvas sectionRef={sectionRef} />
         </div>
 
-        <div className="relative z-10 flex h-full items-center justify-center px-6">
+        <div className="relative z-10 grid h-full grid-cols-1 items-center px-6 md:grid-cols-2 md:px-16 lg:px-24">
           {/* Mount-triggered entrance only — never re-runs from scroll or
-              data updates, keeping it decoupled from the 3D scroll timeline. */}
+              data updates, keeping it decoupled from the 3D scroll timeline.
+              Confined to the first grid column (roughly the left half) and
+              centered within it via mx-auto, so it keeps clear margins
+              instead of hugging the edge or the midline. */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-none mx-auto flex max-w-2xl flex-col items-center text-center"
+            className="pointer-events-none mx-auto flex max-w-md flex-col items-center text-center"
           >
             <p className="mb-6 text-sm font-semibold tracking-[0.35em] text-accent-600 uppercase">
               Mindfulness &amp; meditación
