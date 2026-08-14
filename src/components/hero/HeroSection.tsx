@@ -30,7 +30,7 @@ export function HeroSection() {
           <HeroCanvas sectionRef={sectionRef} />
         </div>
 
-        <div className="relative z-10 grid h-full grid-cols-1 items-center px-6 md:grid-cols-2 md:px-16 lg:px-24">
+        <div className="relative z-10 grid h-full grid-cols-1 items-center px-6 md:grid-cols-2 md:px-12 lg:px-16">
           {/* Mount-triggered entrance only — never re-runs from scroll or
               data updates, keeping it decoupled from the 3D scroll timeline.
               Confined to the first grid column (roughly the left half) and

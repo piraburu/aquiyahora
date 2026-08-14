@@ -27,7 +27,7 @@ export function HeroCanvas({ sectionRef }: { sectionRef: React.RefObject<HTMLEle
       <color attach="background" args={["#faf9f5"]} />
       <fog attach="fog" args={["#faf9f5", 5, 12]} />
 
-      <group ref={outerGroupRef} position={[isSplitLayout ? 1.7 : 0, -0.1, 0]}>
+      <group ref={outerGroupRef} position={[isSplitLayout ? 1.35 : 0, -0.1, 0]}>
         <GlowCore progressRef={progressRef} />
         <ThreadCloud progressRef={progressRef} />
       </group>
