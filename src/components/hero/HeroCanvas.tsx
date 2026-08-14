@@ -12,10 +12,11 @@ export function HeroCanvas({ sectionRef }: { sectionRef: React.RefObject<HTMLEle
   // A plain object (not a Three ref) so GSAP can tween `.current` as a
   // normal numeric property, read every frame by each Thread.
   const progressRef = useRef({ current: 0 }).current;
-  // The copy now lives in its own left-half column (see HeroSection), so
-  // bias the knot further right than claridad's original split — enough
-  // that it sits centered within the right half instead of crowding the
-  // midline where the two could overlap. Mobile keeps everything centered.
+  // The whole two-column composition is now wrapped in a centered max-w-3xl
+  // container (see HeroSection), so the knot only needs a modest rightward
+  // bias to land within its own column, just past the shared gap — not the
+  // much larger offset a full-viewport-wide split would need. Mobile keeps
+  // everything centered.
   const isSplitLayout = typeof window !== "undefined" && window.innerWidth >= 768;
 
   return (
@@ -27,7 +28,7 @@ export function HeroCanvas({ sectionRef }: { sectionRef: React.RefObject<HTMLEle
       <color attach="background" args={["#faf9f5"]} />
       <fog attach="fog" args={["#faf9f5", 5, 12]} />
 
-      <group ref={outerGroupRef} position={[isSplitLayout ? 1.35 : 0, -0.1, 0]}>
+      <group ref={outerGroupRef} position={[isSplitLayout ? 0.95 : 0, -0.1, 0]}>
         <GlowCore progressRef={progressRef} />
         <ThreadCloud progressRef={progressRef} />
       </group>
